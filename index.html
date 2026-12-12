@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV | Your Full Name</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#101b3d;--navy:#172b59;--blue:#4169a8;--sky:#dceaff;--gold:#c7a96b;--ink:#1c2946;--muted:#6d7890;--paper:#f5f7fc;--white:#fff;--line:#e1e7f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:#101b3df2;color:#fff;backdrop-filter:blur(16px);box-shadow:0 8px 28px #101b3d20}
+.nav{max-width:1180px;margin:auto;min-height:76px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font:700 19px "Playfair Display",serif;letter-spacing:1.4px;white-space:nowrap}
+.brand span{color:var(--gold)}
+.links{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.links a{position:relative;padding:10px 12px;border:1px solid transparent;border-radius:30px;color:#dce5f7;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:color .3s,background .3s,border-color .3s,transform .3s,box-shadow .3s}
+.links a:before{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(120deg,#ffffff18,#c7a96b20);opacity:0;transform:scale(.8);transition:.3s;z-index:-1}
+.links a:hover,.links a.active{color:#fff;border-color:#c7a96b99;background:#ffffff0d;transform:translateY(-3px);box-shadow:0 7px 20px #050d2440}
+.links a:hover:before,.links a.active:before{opacity:1;transform:scale(1)}
+.links a:after{content:"";position:absolute;left:17px;right:17px;bottom:5px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.links a:hover:after,.links a.active:after{transform:scaleX(1)}
+.top:after{content:"";display:block;height:3px;width:var(--scroll-progress,0%);background:linear-gradient(90deg,var(--gold),#8fb7ee)}
+.hero{min-height:calc(100vh - 79px);display:grid;place-items:center;position:relative;overflow:hidden;padding:75px 22px 90px;background:radial-gradient(ellipse at 50% 45%,#294578 0%,#192d59 45%,#101b3d 100%);color:white;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #d8c28c22;border-radius:50%;width:520px;height:520px;animation:orbit 34s linear infinite}
+.hero:after{width:690px;height:690px;animation-direction:reverse;border-style:dashed;opacity:.55}
+.hero-watermark{position:absolute;font:clamp(280px,42vw,520px)/1 Georgia;color: rgba(255, 255, 255, 0.10);pointer-events:none;animation:float 9s ease-in-out infinite}
+.hero-content{position:relative;z-index:1;max-width:780px;animation:heroIn 1s cubic-bezier(.2,.75,.25,1) both}
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.avatar{width:126px;height:126px;margin:0 auto 27px;border:1px solid #d8c28c;border-radius:50%;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#ffffff1a,#ffffff05);box-shadow:0 0 0 9px #ffffff08,0 15px 50px #050d2445;transition:transform .4s,box-shadow .4s}
+.avatar:after{content:"";position:absolute;inset:8px;border:1px dashed #d8c28c99;border-radius:50%}
+.avatar span{font:68px Georgia;color:#e2cd9c;text-shadow:0 0 24px #e2cd9c66}
+.avatar:hover{transform:rotate(10deg) scale(1.08);box-shadow:0 0 0 13px #ffffff0d,0 20px 60px #050d2466}
+.eyebrow{color:#e1cb98;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+.hero h1{font:600 clamp(42px,7vw,76px)/1.08 "Playfair Display",serif;letter-spacing:-1.5px;margin:14px 0}
+.hero .role{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#d6e2f7}
+.hero .intro{max-width:620px;margin:22px auto 29px;color:#d8e2f5;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:30px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;transition:transform .3s,box-shadow .3s,background .3s}
+.btn.primary{background:var(--gold);color:#17213b;box-shadow:0 8px 24px #050d2435}
+.btn.secondary{border:1px solid #ffffff55;color:#fff;background:#ffffff09}
+.btn:hover{transform:translateY(-5px);box-shadow:0 13px 30px #050d2455}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#cbd8ef;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.scroll-hint i{display:block;width:1px;height:28px;background:linear-gradient(var(--gold),transparent);animation:hint 1.6s ease-in-out infinite}
+.container{max-width:960px;margin:auto;padding:0 25px}
+.content{padding:65px 0 80px}
+.section{padding:55px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.section.revealed{opacity:1;transform:translateY(0)}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:25px}
+.zodiac{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid #c7a96b88;border-radius:50%;background:#fff;font:28px Georgia;color:#9a7a3d;box-shadow:0 7px 20px #172b5910;transition:transform .35s,background .35s,color .35s}
+.section:hover .zodiac{transform:rotate(12deg) scale(1.08);background:var(--navy);color:#e7d19f}
+.section-head small{display:block;color:#9a7a3d;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.section-head h2{font:600 30px "Playfair Display",serif;color:var(--deep);margin:1px 0 0}
+.section-body{padding-left:68px}
+.section-body p{margin:0;color:#586681;font-size:14px;line-height:1.9}
+.entry{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:20px 0;border-bottom:1px solid #edf0f6;transition:transform .3s,padding .3s}
+.entry:last-child{border-bottom:0}
+.entry:hover{transform:translateX(7px);padding-left:8px}
+.date{font-size:10px;color:#9a7a3d;font-weight:700;letter-spacing:1px}
+.entry h3{font-size:14px;color:var(--navy);margin:0 0 4px}
+.sub{font-size:11px;color:#7a859a;margin-bottom:7px}
+.entry p{font-size:13px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:10px 15px;background:#fff;border:1px solid #dfe6f2;border-radius:30px;color:#40547e;font-size:11px;box-shadow:0 4px 12px #172b5908;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
+.pill:hover{transform:translateY(-5px);background:#eaf1fc;border-color:#9eb5da;box-shadow:0 10px 20px #172b5915}
+.project{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#14254e,#31558f);color:white;position:relative;overflow:hidden;box-shadow:0 14px 35px #172b591c;transition:transform .35s,box-shadow .35s}
+.project:after{content:"♐";position:absolute;right:130px;top:-36px;font:150px Georgia;color:#ffffff0c;pointer-events:none}
+.project:hover{transform:translateY(-6px);box-shadow:0 20px 45px #172b5930}
+.project h3{font:600 23px "Playfair Display",serif;margin:0 0 5px}
+.project p{color:#dce5f7;font-size:12px;max-width:530px}
+.project .btn{background:#e8d9b3;color:#172b59;white-space:nowrap;position:relative;z-index:1}
+.note{font-size:10px;color:#8a94a8;margin-top:12px}
+.reference{padding:23px 25px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#68758d;font-size:13px}
+footer{padding:28px 0 45px;display:flex;justify-content:space-between;gap:15px;color:#8a94a8;font-size:10px;letter-spacing:1px}
+.back-top{position:fixed;right:25px;bottom:25px;z-index:30;width:46px;height:46px;border:1px solid #c7a96b88;border-radius:50%;background:#101b3df2;color:#f2dfb2;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;box-shadow:0 8px 24px #101b3d30}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:#31558f;transform:translateY(-5px)}
+@keyframes heroIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+@keyframes hint{0%,100%{opacity:.4;transform:scaleY(.75);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
+@media(max-width:760px){.nav{flex-direction:column;align-items:center;padding:13px 14px;gap:8px}.links{justify-content:center}.links a{font-size:9px;padding:8px 9px}.hero{min-height:calc(100vh - 110px)}.section-body{padding-left:0}.entry{grid-template-columns:1fr;gap:4px}}
+@media(max-width:560px){.hero{padding:55px 20px 80px}.hero h1{font-size:43px}.hero .intro{font-size:13px}.section{padding:42px 0}.section-head h2{font-size:25px}.project{align-items:flex-start;flex-direction:column}.project:after{right:10px}.container{padding:0 20px}footer{flex-direction:column}.links{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.section{opacity:1;transform:none}}
+@media print{.top,.scroll-hint,.back-top{display:none}.hero{min-height:auto;padding:50px;background:#172b59!important;print-color-adjust:exact}.section{opacity:1;transform:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+<a class="brand" href="#home">ASTRA <span>✦</span> CURRICULUM</a>
+<div class="links">
+<a href="#profile">♒ Profile</a><a href="#objective">♍ Objective</a><a href="#education">♍ Education</a><a href="#experience">♑ Experience</a><a href="#skills">♊ Skills</a><a href="#projects">♐ Project</a><a href="#references">♎ References</a>
+</div>
+</nav></header>
+<section class="hero" id="home">
+<div class="hero-watermark" aria-hidden="true">♒</div>
+<div class="hero-content" id="profile">
+<div class="avatar">
+    <img src="my profile.jpg" alt="My Profile Picture">
+</div>
+<div class="eyebrow">Aquarius · Vision · Originality</div>
+<h1>Phoebe Ann Rose S. Calunod</h1>
+<div class="role">Student · Aspiring IT Professional</div>
+<p class="intro">A motivated and responsible student with an interest in information technology, creative problem-solving, and continuous learning. Eager to strengthen technical knowledge, gain practical experience, and contribute positively to academic and professional projects.</p>
+<div class="hero-actions"><a class="btn primary" href="#objective">Explore my profile <span>↓</span></a><a class="btn secondary" href="#projects">View featured project ↗</a></div>
+</div>
+<div class="scroll-hint">Scroll to discover<i></i></div>
+</section>
+<div class="container content">
+<section class="section" id="objective"><div class="section-head"><div class="zodiac">♍</div><div><small>Virgo · Purpose & Precision</small><h2>Career Objective</h2></div></div><div class="section-body"><p>To develop my knowledge and abilities in information technology while applying creativity, responsibility, and a willingness to learn. I aim to gain practical experience and contribute to projects with dedication, professionalism, and a collaborative mindset.</p></div></section>
+<section class="section" id="education"><div class="section-head"><div class="zodiac">♍</div><div><small>Virgo · Learning & Growth</small><h2>Educational Background</h2></div></div><div class="section-body">
+<div class="entry"><div class="date">2025 – PRESENT</div><div><h3>UNIVERSITY OF NORTHWESTERN MINDANAO</h3><div class="sub">Bachelor of Science in Information Technology · Tangub City, Misamis Occidental</div><p>Currently pursuing a degree and developing foundational knowledge in computing, programming, and information systems.</p></div></div>
+<div class="entry"><div class="date">2023 – 2025</div><div><h3>TANGUB CITY NATIONAL HIGH SCHOOL</h3><div class="sub">INFORMATION COMMUNICATION AND TECHNOLOGY · Tangub City, Misamis Occidental</div><p>Completed Senior High School Education. With Academic Awardee .</p></div></div>
+</div></section>
+<section class="section" id="experience"><div class="section-head"><div class="zodiac">♑</div><div><small>Capricorn · Commitment & Discipline</small><h2>Experience & Activities</h2></div></div><div class="section-body">
+<div class="entry"><div class="date">2025 – PRESENT </div><div><h3>STUDENT ORGANIZATION / LEADERSHIP ROLE</h3><div class="sub">School / Organization</div><p>JITP-SLPA Organization-
+(Treasurer)     Managed the organization's financial records, budget, and fund monitoring. Collaborated with officers to support organizational activities while ensuring accountability, accuracy, and transparency in financial transactions.</p></div></div>
+<div class="entry"><div class="date">2025</div><div><h3>TRAINING / SEMINAR / VOLUNTEER ACTIVITY</h3><div class="sub">Organizer or Institution</div><p>National Certificate II (NC II) Holder - 
+(TESDA) - Successfully completed the NC II qualification, gaining practical skills, industry-standard competencies, and hands-on experience relevant to the field of specialization. Demonstrated proficiency through competency-based assessment and certification.</p></div></div>
+</div></section>
+<section class="section" id="skills"><div class="section-head"><div class="zodiac">♊</div><div><small>Gemini · Versatility & Communication</small><h2>Core Competencies</h2></div></div><div class="section-body"><div class="pills"><span class="pill">Creative Thinking</span><span class="pill">Problem Solving</span><span class="pill">Communication</span><span class="pill">Team Collaboration</span><span class="pill">Time Management</span><span class="pill">Adaptability</span><span class="pill">Attention to Detail</span><span class="pill">HTML & CSS</span><span class="pill">JAVA</span><span class="pill">JavaScript Fundamentals</span></div></div></section>
+<section class="section" id="projects"><div class="section-head"><div class="zodiac">♐</div><div><small>Sagittarius · Exploration & Discovery</small><h2>Featured Project</h2></div></div><div class="section-body"><div class="project"><div><h3>♐ Sagittarius Calculator</h3><p>A functional calculator built with HTML, CSS, and JavaScript. Its Sagittarius-inspired design uses cosmic purple, midnight tones, star details, and an archer constellation motif.</p></div><a class="btn" href="https://YOUR-GAME-USERNAME.github.io/YOUR-CALCULATOR-REPOSITORY/" target="_blank" rel="noopener">Open calculator ↗</a></div><div class="note">This calculator is for educational purposes only.</div></div></section>
+<section class="section" id="references"><div class="section-head"><div class="zodiac">♎</div><div><small>Libra · Trust & Balance</small><h2>References</h2></div></div><div class="section-body"><div class="reference">Prof. Kristian Kharl Tare
+Instructor, BS Information Technology
+University of Northwestern Mindanao 
+Email: kristiankharl.tare@nmsc.edu.ph
+Contact No: +630123456789</div></div></section>
+<footer><span>PHOEBE ANN ROSE S. CALUNOD · CURRICULUM VITAE</span><span>This website is for educational purposes only." ♒</span></footer>
+</div>
+<button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+(()=>{
+ const header=document.querySelector('.top'),links=[...document.querySelectorAll('.links a')],sections=[...document.querySelectorAll('.section')],back=document.querySelector('.back-top');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;header.style.setProperty('--scroll-progress',(max>0?scrollY/max*100:0)+'%');back.classList.toggle('visible',scrollY>450)};
+ addEventListener('scroll',update,{passive:true});update();
+ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'});
+  sections.forEach(s=>reveal.observe(s));
+ }else sections.forEach(s=>s.classList.add('revealed'));
+ if('IntersectionObserver'in window){
+  const active=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-25% 0px -60% 0px'});
+  [...document.querySelectorAll('#profile,#objective,#education,#experience,#skills,#projects,#references')].forEach(s=>active.observe(s));
+ }
+ back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
